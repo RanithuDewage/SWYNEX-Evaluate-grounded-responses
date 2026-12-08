@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.vscode/
+AI Task 2 - files/
+original-files/task-brief.pdf
+original-files/learning-guide.pdf
+original-files/submission-checklist.pdf

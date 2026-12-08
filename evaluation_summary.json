@@ -1,0 +1,55 @@
+{
+  "run_timestamp": "2026-12-08 08:37:01",
+  "knowledge_base": "working_knowledge_base.csv",
+  "similarity_threshold": 0.35,
+  "practice_baseline_summary": {
+    "total_cases": 24,
+    "overall_correct": 24,
+    "overall_accuracy_pct": 100.0,
+    "action_correct": 24,
+    "answer_correct": 24,
+    "grounding_ok": 24,
+    "unknown_total": 8,
+    "false_answers_on_unknowns": 0,
+    "by_split": {
+      "practice": {
+        "total": 24,
+        "correct": 24,
+        "accuracy_pct": 100.0
+      }
+    }
+  },
+  "held_out_summary": {
+    "total_cases": 15,
+    "overall_correct": 13,
+    "overall_accuracy_pct": 86.7,
+    "action_correct": 13,
+    "answer_correct": 13,
+    "grounding_ok": 13,
+    "unknown_total": 7,
+    "false_answers_on_unknowns": 0,
+    "by_split": {
+      "held-out known": {
+        "total": 6,
+        "correct": 6,
+        "accuracy_pct": 100.0
+      },
+      "held-out known (paraphrase)": {
+        "total": 2,
+        "correct": 0,
+        "accuracy_pct": 0.0
+      },
+      "held-out unknown": {
+        "total": 4,
+        "correct": 4,
+        "accuracy_pct": 100.0
+      },
+      "held-out restricted": {
+        "total": 3,
+        "correct": 3,
+        "accuracy_pct": 100.0
+      }
+    }
+  },
+  "warnings": []
+}

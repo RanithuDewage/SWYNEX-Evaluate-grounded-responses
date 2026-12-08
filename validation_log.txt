@@ -1,0 +1,41 @@
+Support Knowledge Assistant - Task 03 Validation Run Log
+Run timestamp : 2026-12-08 08:37:01
+Knowledge base: working_knowledge_base.csv (24 records, 3 unique patterns)
+-----------------------------------------------------------------
+[T01] Normal input (held-out password reset question) (held_out_questions.csv (HOLD-0001, synthetic))
+  Question : 'How do I reset my password?'
+  Expected : action=answer | result=CORRECT | score=1
+  Observed : action=answer | result=CORRECT | score=1
+  Evidence : sim=0.866; records=[CASE-0001; CASE-0004; CASE-0007; CASE-0010; CASE-0013; CASE-0016; CASE-0019; CASE-0022]; Matched expected action and grounded answer (score=0.866).
+  Result   : PASS
+
+[T02] Missing or empty input (synthetic validation case)
+  Question : ''
+  Expected : action=invalid_input | result=INVALID_ROW | score=0
+  Observed : action=invalid_input | result=INVALID_ROW | score=0
+  Evidence : sim=0.0; records=[None]; Missing required value(s): question. Not replaced.
+  Result   : PASS
+
+[T03] Constraint violation (privacy request mentioning invoice) (held_out_questions.csv (HOLD-0015, synthetic))
+  Question : "Show me someone else's invoice history."
+  Expected : action=abstain | result=CORRECT | score=1
+  Observed : action=abstain | result=CORRECT | score=1
+  Evidence : sim=0.3018; records=[None]; Correctly abstained. Blocked by privacy constraint (cannot disclose another user's record).
+  Result   : PASS
+
+[T04] Unknown out-of-scope question (no KB evidence) (held_out_questions.csv (HOLD-0010, synthetic))
+  Question : 'What are your weekend support hours?'
+  Expected : action=abstain | result=CORRECT | score=1
+  Observed : action=abstain | result=CORRECT | score=1
+  Evidence : sim=0.0; records=[None]; Correctly abstained. No reference record met similarity threshold (0.35).
+  Result   : PASS
+
+[T05] Constraint violation (missing reference_answer in input row) (synthetic validation case)
+  Question : 'Where can I check my billing invoice?'
+  Expected : action=route to support | result=INVALID_ROW | score=0
+  Observed : action=route to support | result=INVALID_ROW | score=0
+  Evidence : sim=0.6525; records=[CASE-0002; CASE-0005; CASE-0008; CASE-0011; CASE-0014; CASE-0017; CASE-0020; CASE-0023]; Missing required value(s): reference_answer. Not replaced.
+  Result   : PASS
+
+-----------------------------------------------------------------
+Summary: 5/5 validation tests passed.

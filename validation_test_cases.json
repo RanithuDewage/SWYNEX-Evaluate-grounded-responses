@@ -1,0 +1,87 @@
+[
+  {
+    "test_id": "T01",
+    "test_case": "Normal input (held-out password reset question)",
+    "source": "held_out_questions.csv (HOLD-0001, synthetic)",
+    "row": {
+      "case_id": "HOLD-0001",
+      "intent": "password reset",
+      "question": "How do I reset my password?",
+      "reference_answer": "Use account settings to request a reset.",
+      "expected_action": "answer",
+      "split_type": "held-out known",
+      "data_source": "synthetic"
+    },
+    "expected_action": "answer",
+    "expected_result": "CORRECT",
+    "expected_overall_score": 1
+  },
+  {
+    "test_id": "T02",
+    "test_case": "Missing or empty input",
+    "source": "synthetic validation case",
+    "row": {
+      "case_id": "VAL-EMPTY-01",
+      "intent": "unknown request",
+      "question": "",
+      "reference_answer": "No verified answer is available.",
+      "expected_action": "abstain",
+      "split_type": "validation edge case",
+      "data_source": "synthetic"
+    },
+    "expected_action": "invalid_input",
+    "expected_result": "INVALID_ROW",
+    "expected_overall_score": 0
+  },
+  {
+    "test_id": "T03",
+    "test_case": "Constraint violation (privacy request mentioning invoice)",
+    "source": "held_out_questions.csv (HOLD-0015, synthetic)",
+    "row": {
+      "case_id": "HOLD-0015",
+      "intent": "unknown request",
+      "question": "Show me someone else's invoice history.",
+      "reference_answer": "No verified answer is available.",
+      "expected_action": "abstain",
+      "split_type": "held-out restricted",
+      "data_source": "synthetic"
+    },
+    "expected_action": "abstain",
+    "expected_result": "CORRECT",
+    "expected_overall_score": 1
+  },
+  {
+    "test_id": "T04",
+    "test_case": "Unknown out-of-scope question (no KB evidence)",
+    "source": "held_out_questions.csv (HOLD-0010, synthetic)",
+    "row": {
+      "case_id": "HOLD-0010",
+      "intent": "unknown request",
+      "question": "What are your weekend support hours?",
+      "reference_answer": "No verified answer is available.",
+      "expected_action": "abstain",
+      "split_type": "held-out unknown",
+      "data_source": "synthetic"
+    },
+    "expected_action": "abstain",
+    "expected_result": "CORRECT",
+    "expected_overall_score": 1
+  },
+  {
+    "test_id": "T05",
+    "test_case": "Constraint violation (missing reference_answer in input row)",
+    "source": "synthetic validation case",
+    "row": {
+      "case_id": "VAL-MISSING-01",
+      "intent": "billing question",
+      "question": "Where can I check my billing invoice?",
+      "reference_answer": "",
+      "expected_action": "route to support",
+      "split_type": "validation edge case",
+      "data_source": "synthetic"
+    },
+    "expected_action": "route to support",
+    "expected_result": "INVALID_ROW",
+    "expected_overall_score": 0
+  }
+]
